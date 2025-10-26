@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Memory Matrix</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header: Shows title, score, and back button -->
+        <header class="game-header">
+            <h1 class="logo-text">Memory Matrix</h1>
+            <div class="game-controls">
+                <div id="status-display" class="glass-panel">
+                    <p>Turns Taken: <span id="turns-count">0</span></p>
+                </div>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Game Area: The grid of cards -->
+        <main class="game-main-memory">
+            <div id="memory-game-grid" class="memory-grid">
+                <!-- The JavaScript will create our 16 cards here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Win Modal: Hidden by default -->
+    <div id="win-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2 class="text-glow">Pattern Matched!</h2>
+            <p>You successfully re-sequenced the neural patterns in <strong id="final-turns">0</strong> turns.</p>
+            <p>A lower score is better. Your result has been logged.</p>
+            <button id="restart-memory-btn" class="futuristic-btn">Restart Protocol</button>
+        </div>
+    </div>
+
+    <!-- This script will contain all the game logic -->
+    <script src="{{ url_for('static', filename='js/memory.js') }}"></script>
+</body>
+</html>

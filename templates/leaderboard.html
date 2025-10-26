@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Leaderboards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="leaderboard-container">
+        <!-- Header: Title and Back button -->
+        <header class="game-header leaderboard-header">
+            <h1 class="logo-text text-glow">Leaderboards</h1>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Leaderboard Area -->
+        <main class="leaderboard-main">
+
+            <!-- Section for Each Game -->
+            
+            <!-- Quantum Snake (High Score Wins) -->
+            <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Quantum Snake</h2>
+                <ol class="leaderboard-list">
+                    {% for score in scores.get('snake', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} pts</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <!-- Memory Matrix (Low Score Wins) -->
+            <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Memory Matrix</h2>
+                 <p class="score-note">(Lower score is better)</p>
+                <ol class="leaderboard-list">
+                    {% for score in scores.get('memory', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} turns</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <!-- Word Sprint (High Score Wins) -->
+            <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Word Sprint</h2>
+                <ol class="leaderboard-list">
+                     {% for score in scores.get('word_sprint', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} WPM</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+             <!-- Anomaly Protocol (High Score Wins) -->
+            <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Anomaly Protocol</h2>
+                <ol class="leaderboard-list">
+                     {% for score in scores.get('anomaly_protocol', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} anomalies</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+             <!-- Field Navigator (High Score Wins) -->
+            <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Field Navigator</h2>
+                <ol class="leaderboard-list">
+                     {% for score in scores.get('navigator', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} pts</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <!-- Quantum Entanglement (High Score Wins - Score Difference) -->
+             <section class="leaderboard-section glass-panel">
+                <h2 class="text-glow">Quantum Entanglement</h2>
+                 <p class="score-note">(Score is Player Pieces - AI Pieces)</p>
+                <ol class="leaderboard-list">
+                     {% for score in scores.get('quantum', []) %}
+                        <li>
+                            <span class="rank">{{ loop.index }}</span>
+                            <span class="player">{{ score.player.username }}</span>
+                            <span class="score">{{ score.points }} diff</span>
+                        </li>
+                    {% else %}
+                        <li class="no-scores">No scores recorded yet.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+            
+             <!-- Tic Tac Toe (High Score Wins - We'll need to add score saving later) -->
+             <section class="leaderboard-section glass-panel disabled">
+                <h2 class="text-glow">Tic-Tac-Toe</h2>
+                 <p class="score-note">(Score saving coming soon)</p>
+                <ol class="leaderboard-list">
+                    <li class="no-scores">Score tracking not yet implemented.</li>
+                </ol>
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- No specific JS needed for this page currently -->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Tic-Tac-Toe</title>
+    <!-- We use the same stylesheet as the rest of our app -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 class="text-glow">Neural-Grid Duel: Tic-Tac-Toe</h1>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn secondary nav-btn">Return to Dashboard</a>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- The Tic-Tac-Toe Grid -->
+            <div id="game-board" class="tic-tac-toe-grid glass-panel">
+                <!-- JavaScript will create the 9 cells here -->
+            </div>
+
+            <!-- Game Status and Controls -->
+            <div class="game-controls">
+                <div id="status-display" class="glass-panel">
+                    <p>X's Turn</p>
+                </div>
+                <button id="restart-btn" class="futuristic-btn">Restart Protocol</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- We connect the JavaScript file that will power the game -->
+    <script src="{{ url_for('static', filename='js/tic-tac-toe.js') }}"></script>
+</body>
+</html>

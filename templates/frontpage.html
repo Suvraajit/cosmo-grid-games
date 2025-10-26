@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid Games - Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Landing Page Header -->
+    <header class="main-header">
+        <h1 class="logo-text">CosmoGrid</h1>
+        <!-- MOVED: Buttons are now inside the header -->
+        <div class="nav-buttons">
+            <button id="login-btn" class="futuristic-btn nav-btn secondary">Log In</button>
+            <button id="signup-btn" class="futuristic-btn nav-btn">Sign Up</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Level Up Your Mind</h1>
+        <h2>Engage in a suite of futuristic games designed to challenge your memory, strategy, and reflexes. Join the grid and start your cognitive ascent.</h2>
+        <!-- Removed "Join The Grid" button as Signup/Login are primary actions -->
+    </section>
+
+    <!-- AI Feature Section -->
+    <section class="ai-feature-section glass-panel">
+        <div class="panel-header">
+            <h2 class="text-glow">✨ Daily Brain Boost</h2>
+            <button id="generate-fact-btn" class="futuristic-btn secondary small-btn">Generate New Fact</button>
+        </div>
+        <div id="fact-content" class="panel-content">
+            <p>Click the button to get a fascinating fact about cognitive science!</p>
+        </div>
+    </section>
+
+    <!-- Sign Up Modal (Hidden by default) -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="modal-close-btn" data-close-modal="signup-modal">&times;</span>
+            <h2>Create Your Callsign</h2>
+            <form id="signup-form" class="modal-form">
+                <input type="text" id="signup-username" class="futuristic-input" placeholder="Enter Callsign" required>
+                <input type="password" id="signup-password" class="futuristic-input" placeholder="Enter Secure Password" required>
+                <button type="submit" class="futuristic-btn">Register</button>
+                <p id="signup-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Log In Modal (Hidden by default) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="modal-close-btn" data-close-modal="login-modal">&times;</span>
+            <h2>Access Grid Terminal</h2>
+            <form id="login-form" class="modal-form">
+                <input type="text" id="login-username" class="futuristic-input" placeholder="Enter Callsign" required>
+                <input type="password" id="login-password" class="futuristic-input" placeholder="Enter Secure Password" required>
+                <button type="submit" class="futuristic-btn">Log In</button>
+                <p id="login-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JS for Modals and AI Fact -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

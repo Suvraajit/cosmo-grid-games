@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Quantum Snake</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header with Back Button and Score -->
+        <header class="game-header">
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">
+                &larr; Back to Dashboard
+            </a>
+            <div class="player-hub">
+                <span style="font-size: 1.5rem;">Score: <strong id="score-display" class="text-glow">0</strong></span>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main-snake">
+            <!-- This is the "stage" where the game is drawn -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Game Over Screen (Hidden by default) -->
+            <div id="game-over-modal" class="modal">
+                <div class="glass-panel modal-content" style="max-width: 450px; text-align: center;">
+                    <h2 class="text-glow">Protocol Failure</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem;">Your score has been logged.</p>
+                    <p style="font-size: 1.5rem; margin-bottom: 2rem;">Final Score: <strong id="final-score" class="text-glow">0</strong></p>
+                    <button id="restart-snake-btn" class="futuristic-btn">Re-initialize Protocol</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- This script will contain all the logic for the snake game -->
+    <script src="{{ url_for('static', filename='js/snake.js') }}"></script>
+</body>
+</html>

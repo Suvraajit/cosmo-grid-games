@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Quantum Entanglement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header: Title, Score, Back button -->
+        <header class="game-header quantum-header">
+            <h1 class="logo-text">Quantum Entanglement</h1>
+            <div class="quantum-score-display glass-panel">
+                <span class="score-item player-score">Player: <strong id="player-score">0</strong></span>
+                <span class="score-item ai-score">AI: <strong id="ai-score">0</strong></span>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Game Area: Grid and Status -->
+        <main class="game-main-quantum">
+            <div id="quantum-board" class="quantum-grid">
+                <!-- JavaScript will create the 6x6 grid cells here -->
+            </div>
+            <div id="quantum-status" class="quantum-status-display glass-panel">
+                <p>Initializing quantum field...</p>
+            </div>
+        </main>
+
+         <!-- We can reuse a simple modal structure if needed later for game over -->
+         <!--
+         <div id="quantum-over-modal" class="modal">
+             <div class="modal-content glass-panel">
+                 <h2 class="text-glow">Field Stabilized!</h2>
+                 <p>Final State:</p>
+                 <p>Player: <strong id="final-player-score">0</strong> | AI: <strong id="final-ai-score">0</strong></p>
+                 <p id="winner-message">Result logged.</p>
+                 <button id="play-again-quantum-btn" class="futuristic-btn">New Simulation</button>
+             </div>
+         </div>
+         -->
+
+    </div>
+
+    <!-- This script will contain all the game logic -->
+    <script src="{{ url_for('static', filename='js/quantum.js') }}"></script>
+</body>
+</html>

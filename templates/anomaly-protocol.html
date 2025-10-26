@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Anomaly Protocol</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header: Shows title and back button -->
+        <header class="game-header">
+            <h1 class="logo-text">Anomaly Protocol</h1>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main-anomaly">
+            
+            <!-- Stats Display -->
+            <div class="anomaly-stats-container">
+                <div class="stat-box glass-panel">
+                    <h3 class="stat-title">Time Left</h3>
+                    <div id="anomaly-timer-display" class="stat-value">60</div>
+                </div>
+                <div class="stat-box glass-panel">
+                    <h3 class="stat-title">Anomalies Found</h3>
+                    <div id="anomaly-score-display" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <!-- The puzzle will appear here -->
+            <div id="puzzle-display" class="glass-panel anomaly-puzzle-box">
+                <p class="loading-text">Requesting puzzle from CosmoGrid AI... Stand by...</p>
+                <!-- Puzzle content (Glitch or Category) will be injected here by JavaScript -->
+            </div>
+            
+            <!-- This button is for starting the game -->
+            <button id="start-anomaly-btn" class="futuristic-btn">Initiate Protocol</button>
+
+        </main>
+    </div>
+
+    <!-- Game Over Modal: Hidden by default -->
+    <div id="anomaly-over-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2 class="text-glow">Protocol Terminated</h2>
+            <p>You successfully identified <strong id="final-anomalies">0</strong> anomalies.</p>
+            <p>Your result has been logged to the leaderboard.</p>
+            <button id="play-again-anomaly-btn" class="futuristic-btn">Run New Protocol</button>
+        </div>
+    </div>
+
+    <!-- This script will contain all the game logic -->
+    <script src="{{ url_for('static', filename='js/anomaly-protocol.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Field Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container navigator-container">
+        <!-- Game Header: Shows title, score, lives, and back button -->
+        <header class="game-header navigator-header">
+            <h1 class="logo-text">Field Navigator</h1>
+            <div class="navigator-stats">
+                <span class="stat-item">Score: <strong id="navigator-score">0</strong></span>
+                <span class="stat-item">Lives: <strong id="navigator-lives">3</strong></span>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Game Area: The canvas where the game is drawn -->
+        <main class="game-main-navigator">
+            <canvas id="navigator-canvas"></canvas>
+        </main>
+    </div>
+
+    <!-- Game Over Modal: Hidden by default -->
+    <div id="navigator-over-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2 class="text-glow">Ship Destroyed!</h2>
+            <p>Your final score: <strong id="final-navigator-score">0</strong></p>
+            <p>Your result has been logged.</p>
+            <button id="play-again-navigator-btn" class="futuristic-btn">Launch New Ship</button>
+        </div>
+    </div>
+
+    <!-- This script will contain all the game logic -->
+    <script src="{{ url_for('static', filename='js/navigator.js') }}"></script>
+</body>
+</html>
+

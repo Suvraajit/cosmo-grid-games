@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <h1 class="logo-text">CosmoGrid</h1>
+            <div class="player-hub">
+                <div class="player-info">
+                    <span>Welcome, <strong class="text-glow">{{ current_user.username }}</strong></span>
+                    <span class="player-level">Level: {{ user_level }}</span>
+                </div>
+                <!-- XP Bar -->
+                <div class="xp-bar-container" title="{{ user_xp }} / {{ xp_needed }} XP">
+                    <div class="xp-bar-fill" style="width: {{ xp_progress }}%;"></div>
+                    <span class="xp-text">{{ user_xp % 100 }} / 100 XP</span>
+                </div>
+                <!-- Streak Counter -->
+                <div class="streak-counter" title="Current Login Streak">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-value">{{ user_streak }}</span>
+                </div>
+                <div class="header-buttons">
+                    <a href="{{ url_for('leaderboard') }}" class="futuristic-btn nav-btn">Leaderboard</a>
+                    <a href="{{ url_for('logout') }}" class="futuristic-btn nav-btn secondary">Log Out</a>
+                </div>
+            </div>
+        </header>
+
+         <!-- Badges Section -->
+         <section class="badges-section glass-panel">
+            <h2 class="text-glow">Earned Badges</h2>
+            <div class="badges-grid">
+                {% if earned_badges %}
+                    {% for badge in earned_badges %}
+                        <div class="badge-item" title="{{ badge.description }}">
+                            <span class="badge-icon">{{ badge.icon }}</span>
+                            <span class="badge-name">{{ badge.name }}</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="no-badges">No badges earned yet. Keep playing!</p>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <!-- AI Game Master Section (Daily Challenge) -->
+            <section id="ai-mission-panel" class="glass-panel mission-panel">
+                 <div class="panel-header">
+                    <h2 class="text-glow">AI Game Master's Directive</h2>
+                    <button id="request-mission-btn" class="futuristic-btn secondary small-btn"
+                            {% if challenge_info.game %}disabled title="New directive available tomorrow"{% endif %}>
+                        {% if challenge_info.game %}View Today's Orders{% else %}Request New Orders{% endif %}
+                    </button>
+                </div>
+                <div id="mission-content" class="panel-content">
+                    <p id="mission-text">{{ challenge_info.description }}</p>
+                    {% if challenge_info.game %}
+                        <p id="mission-status" class="mission-status {% if challenge_info.completed %}completed{% endif %}">
+                            Status: {% if challenge_info.completed %}
+                                <strong class="status-completed">Directive Complete!</strong> (+50 XP Bonus Awarded)
+                            {% else %}
+                                <strong class="status-pending">Pending Execution...</strong>
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- Game Grid Section -->
+            <section id="game-grid" class="game-grid">
+
+                 <!-- Game Card: Tic-Tac-Toe -->
+                <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/tic-tac-toe.jpg') }}" alt="Tic-Tac-Toe Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H152V152h56Zm0-80H152V48h56Zm-80,80H48V152h80Zm0-80H48V48h80Z"></path></svg></div> </div>
+                    <div class="game-card-content"> <h3 class="game-card-title">Tic-Tac-Toe</h3> </div> <p class="game-card-desc">Classic strategic warfare on a 3x3 grid.</p> <a href="{{ url_for('tic_tac_toe') }}" class="game-card-btn">Launch</a>
+                </div>
+                <!-- Game Card: Snake -->
+                <div class="game-card">
+                     <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/snake.jpg') }}" alt="Quantum Snake Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66,117.66l-48,48a8,8,0,0,1-11.32-11.32L204.69,120H152a56,56,0,0,0-56,56v40a8,8,0,0,1-16,0V176a72,72,0,0,1,72-72h52.69l-34.35-34.34a8,8,0,0,1,11.32-11.32l48,48A8,8,0,0,1,229.66,117.66ZM96,88a48,48,0,1,0-48,48,8,8,0,0,0,16,0,32,32,0,1,1,32-32,8,8,0,0,0,0-16Z"></path></svg></div> </div>
+                     <div class="game-card-content"> <h3 class="game-card-title">Quantum Snake</h3> </div> <p class="game-card-desc">Navigate the void, consume data nodes.</p> <a href="{{ url_for('snake') }}" class="game-card-btn">Launch</a> <!-- Ensure this matches app.py function name -->
+                </div>
+                <!-- Game Card: Memory -->
+                 <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/memory.jpg') }}" alt="Memory Matrix Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M160,16a80,80,0,1,0,80,80A80.09,80.09,0,0,0,160,16Zm0,144a64,64,0,1,1,64-64A64.07,64.07,0,0,1,160,160ZM128,88a24,24,0,1,1-24,24A24,24,0,0,1,128,88Zm-8,56a24,24,0,1,1,24-24A24,24,0,0,1,120,144Z"></path></svg></div> </div>
+                     <div class="game-card-content"> <h3 class="game-card-title">Memory Matrix</h3> </div> <p class="game-card-desc">Match neural patterns before they decay.</p> <a href="{{ url_for('memory') }}" class="game-card-btn">Launch</a>
+                </div>
+                <!-- Game Card: Word Sprint -->
+                <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/typing.jpg') }}" alt="Word Sprint Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V72H40V56ZM40,176V88H216V176Zm88-64v48a8,8,0,0,1-16,0V128H80v32a8,8,0,0,1-16,0V112a8,8,0,0,1,8-8h80a8,8,0,0,1,8,8v16Zm72,48a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h32V128h-8a8,8,0,0,1,0-16h16a8,8,0,0,1,8,8Z"></path></svg></div> </div>
+                    <div class="game-card-content"> <h3 class="game-card-title">Word Sprint</h3> </div> <p class="game-card-desc">Transcribe high-speed data streams.</p> <a href="{{ url_for('word_sprint') }}" class="game-card-btn">Launch</a>
+                </div>
+                <!-- Game Card: Anomaly Protocol -->
+                <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/anomaly.jpg') }}" alt="Anomaly Protocol Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm49.53,130.47a8,8,0,0,1-11.31,0L128,116.69l-38.22,37.78a8,8,0,0,1-11.31-11.31L116.69,105.37,78.91,67.59a8,8,0,0,1,11.31-11.31L128,94.06l37.78-37.78a8,8,0,0,1,11.31,11.31L139.31,105.37Z"></path></svg></div> </div>
+                    <div class="game-card-content"> <h3 class="game-card-title">Anomaly Protocol</h3> </div> <p class="game-card-desc">Detect glitches in randomized data sets.</p> <a href="{{ url_for('anomaly_protocol') }}" class="game-card-btn">Launch</a>
+                </div>
+                <!-- Field Navigator -->
+                <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/navigator.jpg') }}" alt="Asteroid Field Navigator Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M239.87,114.16C237.19,70.36,193.3,48,157,48c-19.46,0-37.18,5.43-52.53,15.61C89.12,53.43,71.4,48,52,48,15.7,48-8.19,70.36-10.87,114.16a16,16,0,0,0,10,16.67l34.19,9.41L16.48,175a16,16,0,0,0,8,22.63L65.75,224H68a16,16,0,0,0,13.6-7.86l27.15-46.73h58.5l27.15,46.73A16,16,0,0,0,204,224h2.25l41.27-26.37a16,16,0,0,0,8-22.63l-16.84-34.76,34.19-9.41a16,16,0,0,0,10-16.67ZM116.41,83.05C125.75,76.5,139.54,72,157,72c21.67,0,44.86,13.25,49.88,40.17L192,117.88V136H117.41ZM49.12,112.17C54.14,85.25,77.33,72,99,72c11.51,0,21.78,2.83,30.59,8.05H64v56H49.12Z"></path></svg></div> </div>
+                    <div class="game-card-content"> <h3 class="game-card-title">Field Navigator</h3> </div> <p class="game-card-desc">Pilot a scout ship through a dangerous asteroid field.</p> <a href="{{ url_for('navigator') }}" class="game-card-btn">Launch</a>
+                </div>
+                 <!-- Quantum Entanglement -->
+                <div class="game-card">
+                    <div class="game-card-banner"> <img src="{{ url_for('static', filename='images/quantum.jpg') }}" alt="Quantum Entanglement Game" onerror="this.closest('.game-card-banner').classList.add('no-image');"> <div class="game-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 256 256"><path d="M176,16H80A16,16,0,0,0,64,32V80H32A16,16,0,0,0,16,96V224a16,16,0,0,0,16,16H160a16,16,0,0,0,16-16V176h48a16,16,0,0,0,16-16V32A16,16,0,0,0,224,16Zm0,144H160V96a16,16,0,0,0-16-16H80V32h96ZM48,112H96v48H48Zm96,96H48V176h80a16,16,0,0,0,16-16Z"></path></svg></div> </div>
+                    <div class="game-card-content"> <h3 class="game-card-title">Quantum Entanglement</h3> </div> <p class="game-card-desc">Control the grid by flipping adjacent quantum states.</p> <a href="{{ url_for('quantum') }}" class="game-card-btn">Launch</a>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- AI Mission Script -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
+

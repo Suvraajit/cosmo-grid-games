@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoGrid - Word Sprint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header: Shows title and back button -->
+        <header class="game-header">
+            <h1 class="logo-text">Word Sprint</h1>
+            <a href="{{ url_for('dashboard') }}" class="futuristic-btn nav-btn secondary">Back to Hub</a>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main-wordsprint">
+            
+            <!-- Stats Display -->
+            <div class="wordsprint-stats-container">
+                <div class="stat-box glass-panel">
+                    <h3 class="stat-title">Time Left</h3>
+                    <div id="timer-display" class="stat-value">60</div>
+                </div>
+                <div class="stat-box glass-panel">
+                    <h3 class="stat-title">WPM</h3>
+                    <div id="wpm-display" class="stat-value">0</div>
+                </div>
+                <div class="stat-box glass-panel">
+                    <h3 class="stat-title">Accuracy</h3>
+                    <div id="accuracy-display" class="stat-value">100%</div>
+                </div>
+            </div>
+
+            <!-- The text to type will appear here -->
+            <div id="text-display" class="glass-panel wordsprint-text-box">
+                <p>Requesting data packet from CosmoGrid AI... Stand by...</p>
+                <!-- Words will be injected here by JavaScript -->
+
+                <!-- 
+                  FIXED: The hidden input is now INSIDE the text-display box.
+                  This contains it, so it won't cover the rest of the page.
+                -->
+                <input type="text" id="text-input" class="wordsprint-input" autofocus autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            </div>
+            
+            <!-- Control Button -->
+            <button id="restart-wordsprint-btn" class="futuristic-btn">Request New Data Packet</button>
+
+        </main>
+    </div>
+
+    <!-- Game Over Modal: Hidden by default -->
+    <div id="wordsprint-over-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2 class="text-glow">Data Stream Terminated</h2>
+            <p>Your final stats:</p>
+            <p>WPM: <strong id="final-wpm">0</strong></p>
+            <p>Accuracy: <strong id="final-accuracy">100%</strong></p>
+            <p>Your result has been logged to the leaderboard.</p>
+            <button id="play-again-btn" class="futuristic-btn">Transcribe New Stream</button>
+        </div>
+    </div>
+
+    <!-- This script will contain all the game logic -->
+    <script src="{{ url_for('static', filename='js/word-sprint.js') }}"></script>
+</body>
+</html>
+

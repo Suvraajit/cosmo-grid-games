@@ -1,0 +1,1384 @@
+/* ===================================================================================
+   CosmoGrid Games - Main Stylesheet
+   =================================================================================== */
+
+/* --- CSS Variables (Custom Properties) --- */
+:root {
+    --primary-glow: #00f6ff;
+    --secondary-glow: #ff00c1;
+    --bg-dark: #0a0a1a;
+    --bg-panel: rgba(15, 23, 42, 0.6);
+}
+
+/* --- General & Typography --- */
+body {
+    font-family: 'Exo 2', sans-serif;
+    background-color: var(--bg-dark);
+    color: #e0e0e0;
+    background-image:
+        linear-gradient(rgba(10, 10, 26, 0.98), rgba(10, 10, 26, 0.98)),
+        radial-gradient(ellipse at top, rgba(30, 0, 60, 0.4) 0%, transparent 70%),
+        url('https://www.transparenttextures.com/patterns/cubes.png');
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+a {
+    color: var(--primary-glow);
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px var(--primary-glow);
+}
+
+.text-glow {
+    text-shadow: 0 0 8px var(--primary-glow), 0 0 12px var(--primary-glow);
+}
+
+/* --- Futuristic Glass Panels --- */
+.glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 246, 255, 0.2);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 20px rgba(0, 246, 255, 0.1), inset 0 0 10px rgba(0, 246, 255, 0.05);
+    padding: 2rem;
+}
+
+/* --- Futuristic Buttons --- */
+.futuristic-btn {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--secondary-glow);
+    position: relative;
+    overflow: hidden;
+    font-weight: 700;
+}
+
+.futuristic-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.futuristic-btn.nav-btn {
+    padding: 0.5rem 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.futuristic-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px var(--primary-glow), 0 0 30px var(--primary-glow), 0 0 45px var(--secondary-glow);
+}
+
+.futuristic-btn.secondary:hover {
+    background: rgba(0, 246, 255, 0.1);
+}
+
+.futuristic-btn:disabled {
+    background: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.futuristic-btn.small-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* --- Futuristic Form Inputs --- */
+.futuristic-input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--primary-glow);
+    border-radius: 0.5rem;
+    color: var(--primary-glow);
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 246, 255, 0.5);
+    width: 100%;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    font-size: 1rem;
+}
+
+.futuristic-input:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--primary-glow), 0 0 15px var(--primary-glow);
+}
+
+.futuristic-input::placeholder {
+    color: rgba(0, 246, 255, 0.5);
+}
+
+/* --- Landing Page: Header - UPDATED --- */
+.main-header {
+    width: 100%;
+    padding: 1rem 5%; /* Adjusted padding */
+    display: flex; /* ADDED: Use flexbox for layout */
+    justify-content: space-between; /* ADDED: Pushes logo left, buttons right */
+    align-items: center; /* ADDED: Vertically center items */
+    box-sizing: border-box;
+    position: absolute; /* Keep it at the top */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    /* Optional: Add a subtle background/border if you like */
+    /* background: rgba(10, 10, 26, 0.5); */
+    /* border-bottom: 1px solid rgba(0, 246, 255, 0.1); */
+}
+
+.logo-text {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 8px var(--primary-glow);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* --- Landing Page: Hero Section --- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 2rem 2rem; /* UPDATED: Added top padding */
+    box-sizing: border-box;
+}
+
+/* This is the corrected gradient text rule. 
+   VS Code may still warn about text-fill-color, but it's correct. */
+.hero-section h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    
+    background: linear-gradient(90deg, var(--primary-glow), #fff, var(--secondary-glow));
+    -webkit-background-clip: text;  /* For Safari/Chrome */
+    -moz-background-clip: text;     /* For Firefox */
+    background-clip: text;          /* The Modern Standard */
+    -webkit-text-fill-color: transparent; /* For Safari/Chrome */
+    -moz-text-fill-color: transparent;    /* For Firefox */
+    text-fill-color: transparent;         /* The Modern Standard */
+    
+    text-shadow: none; /* We must turn off the normal text-shadow for this effect */
+}
+
+
+.hero-section h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #e0e0e0;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* --- Landing Page: AI Feature Section --- */
+.ai-feature-section {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+}
+
+.ai-feature-section .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.ai-feature-section .panel-content {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #c0c0c0;
+    min-height: 100px;
+}
+
+.loading-text {
+    color: var(--primary-glow);
+    font-style: italic;
+}
+
+/* --- Login/Signup Modals --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 26, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    padding: 3rem;
+}
+
+.modal-content h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: var(--primary-glow);
+    transform: rotate(90deg);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.error-message {
+    color: #ff4d4d;
+    text-align: center;
+    margin-top: 0.5rem;
+    display: none; /* Hidden by default */
+}
+
+/* ===================================================================================
+   Dashboard Styles
+   =================================================================================== */
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem 5%;
+    box-sizing: border-box;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(0, 246, 255, 0.2);
+    padding-bottom: 1.5rem;
+}
+
+.player-hub {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.dashboard-main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mission-panel {
+    margin-bottom: 3rem;
+}
+
+.mission-panel .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.mission-panel .panel-content {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #c0c0c0;
+    min-height: 100px;
+    white-space: pre-wrap; /* This preserves line breaks from the AI */
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* ===================================================================================
+   Game Card Image Banner Styles
+   =================================================================================== */
+
+.game-card {
+    background: var(--bg-panel);
+    border: 1px solid rgba(0, 246, 255, 0.2);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 20px rgba(0, 246, 255, 0.1), inset 0 0 10px rgba(0, 246, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; 
+    padding: 0; 
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 246, 255, 0.3);
+}
+
+.game-card-banner {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* This makes it a perfect square (1:1 ratio) */
+    overflow: hidden;
+    background-color: #000; /* Black background for letterboxing */
+}
+
+.game-card-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* This fits the entire image inside the box */
+    opacity: 0.85;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.game-card:hover .game-card-banner img {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.game-card-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 0 1.5rem; /* Add padding */
+}
+
+.game-card-desc {
+    padding: 1rem 1.5rem; /* Add padding */
+    flex-grow: 1; 
+    color: #c0c0c0;
+    font-size: 0.9rem;
+}
+
+.game-card-btn {
+    display: block;
+    text-align: center;
+    margin: 0 1.5rem 1.5rem 1.5rem; /* Add margin */
+    padding: 0.75rem;
+    background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+    color: #fff;
+    border-radius: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: all 0.3s ease;
+}
+
+.game-card:hover .game-card-btn {
+    box-shadow: 0 0 15px var(--primary-glow), 0 0 25px var(--secondary-glow);
+    transform: scale(1.02);
+}
+
+.game-card-icon {
+    margin-top: 0; 
+}
+
+.game-card-title {
+    margin: 0;
+}
+
+.game-card.disabled {
+    opacity: 0.6;
+    background: var(--bg-panel); 
+    pointer-events: none;
+}
+
+.game-card.disabled .game-card-btn {
+    background: #555;
+    box-shadow: none;
+}
+
+/* ===================================================================================
+   Tic-Tac-Toe Game Styles
+   =================================================================================== */
+
+.game-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.game-header {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.game-main {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    justify-content: center;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.tic-tac-toe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    width: 300px;
+    height: 300px;
+    padding: 1rem;
+}
+
+.tic-tac-toe-cell {
+    background: rgba(10, 10, 26, 0.5);
+    border: 2px solid var(--primary-glow);
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: inset 0 0 10px rgba(0, 246, 255, 0.2);
+}
+
+.tic-tac-toe-cell:hover {
+    background-color: rgba(0, 246, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.tic-tac-toe-cell.X {
+    color: var(--primary-glow);
+    text-shadow: 0 0 8px var(--primary-glow);
+}
+
+.tic-tac-toe-cell.O {
+    color: var(--secondary-glow);
+    text-shadow: 0 0 8px var(--secondary-glow);
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 250px;
+    padding-top: 1rem;
+}
+
+#status-display {
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#status-display p {
+    margin: 0;
+}
+
+/* ===================================================================================
+   Quantum Snake Game Styles
+   =================================================================================== */
+
+.game-main-snake {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* This 'position: relative' is important for the modal */
+    position: relative; 
+}
+
+#game-canvas {
+    background-color: #050a1a; /* A very dark blue, almost black */
+    border: 3px solid var(--primary-glow);
+    box-shadow: 0 0 25px var(--primary-glow);
+    border-radius: 0.5rem;
+    
+    /* This makes the canvas responsive */
+    max-width: 100%;
+    height: auto;
+}
+
+/* This styles the "Game Over" modal from snake.html */
+#game-over-modal {
+    /* It's already hidden by the .modal class, but we make sure */
+    /* This is so it appears *over* the canvas */
+    position: absolute; 
+    width: 100%;
+    height: 100%;
+    max-width: 600px; /* Match canvas max-width if set, or just a good size */
+    max-height: 600px; /* Match canvas max-height if set */
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===================================================================================
+   Memory Matrix Game Styles
+   =================================================================================== */
+
+.game-main-memory {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* This gives our 3D cards a "space" to flip in */
+    perspective: 1000px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 500px; /* Max size of the game board */
+}
+
+.memory-card {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Make the cards perfect squares */
+    position: relative;
+    cursor: pointer;
+    /* This is the 3D flip animation */
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+/* This class gets added by JS to flip the card */
+.memory-card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* This class gets added by JS when a match is found */
+.memory-card.matched {
+    opacity: 0.5;
+    pointer-events: none; /* Can't click on matched cards */
+}
+
+/* This is the "front" and "back" of the card */
+.memory-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* This hides the side you're not looking at */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem; /* Icon size */
+}
+
+/* This is the "back" of the card (what you see first) */
+.memory-card-back {
+    background: var(--bg-panel);
+    border: 2px solid var(--primary-glow);
+    box-shadow: inset 0 0 10px rgba(0, 246, 255, 0.2);
+    color: var(--primary-glow);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+}
+
+/* This is the "front" of the card (the hidden icon) */
+.memory-card-front {
+    background: var(--bg-panel);
+    border: 2px solid var(--secondary-glow);
+    box-shadow: inset 0 0 10px rgba(255, 0, 193, 0.3);
+    color: var(--secondary-glow);
+    /* This flips it around so it's hidden at the start */
+    transform: rotateY(180deg);
+}
+
+/* This styles the "Win" modal from memory.html */
+#win-modal {
+    /* It's already hidden by the .modal class, but we make sure */
+    z-index: 2000; /* Appear above everything */
+}
+
+/* ======================================================
+   Word Sprint Game Styles
+   ====================================================== */
+
+.game-main-wordsprint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.wordsprint-stats-container {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    padding: 1rem 1.5rem;
+    flex-basis: 150px;
+    text-align: center;
+}
+
+.stat-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-glow);
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 8px #fff;
+}
+
+.wordsprint-text-box {
+    width: 100%;
+    padding: 2rem;
+    font-size: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    line-height: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative; 
+}
+
+/* ===================== Hidden Input ===================== */
+/* Tiny but focusable */
+.wordsprint-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: transparent; /* text is invisible */
+    z-index: 1000;
+}
+
+
+/* ===================== Letter Styles ===================== */
+.letter {
+    transition: color 0.1s ease, background-color 0.1s ease;
+    border-radius: 3px;
+    padding: 2px 0;
+}
+
+.letter.correct {
+    color: var(--primary-glow);
+}
+
+.letter.incorrect {
+    color: #ff4d4d;
+    background-color: rgba(255, 77, 77, 0.2);
+}
+
+.letter.current {
+    background-color: var(--primary-glow);
+    color: #050a1a;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { background-color: var(--primary-glow); color: #050a1a; }
+    50%, 99% { background-color: transparent; color: inherit; }
+    100% { background-color: var(--primary-glow); color: #050a1a; }
+}
+
+/* ===================== Modal ===================== */
+#wordsprint-over-modal {
+    z-index: 2000;
+}
+
+#wordsprint-over-modal p {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#wordsprint-over-modal p strong {
+    font-size: 1.5rem;
+    color: var(--primary-glow);
+    font-family: 'Orbitron', sans-serif;
+}
+
+
+/* ===================================================================================
+   Anomaly Protocol Game Styles
+   =================================================================================== */
+
+.game-main-anomaly {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.anomaly-stats-container {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 600px;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#puzzle-display {
+    width: 100%;
+    max-width: 800px;
+    min-height: 300px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace; /* Use hacker font */
+    margin-bottom: 2rem;
+}
+
+#start-anomaly-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- Glitch Puzzle Styles --- */
+
+.anomaly-puzzle-title {
+    font-size: 1.2rem;
+    color: var(--primary-glow);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.anomaly-glitch-lines {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.anomaly-line {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.anomaly-line:hover {
+    background-color: rgba(0, 246, 255, 0.2);
+    border-left: 3px solid var(--primary-glow);
+}
+
+/* --- Category Puzzle Styles --- */
+
+.anomaly-word-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 words per row */
+    gap: 1rem;
+    width: 100%;
+}
+
+.anomaly-word {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    padding: 1.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 246, 255, 0.2);
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.anomaly-word:hover {
+    background-color: rgba(0, 246, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+
+/* --- Feedback Styles (for JS) --- */
+
+.anomaly-correct {
+    background-color: rgba(0, 255, 0, 0.3) !important;
+    border-color: #00ff00 !important;
+    color: #fff !important;
+    pointer-events: none;
+}
+
+.anomaly-incorrect {
+    background-color: rgba(255, 0, 0, 0.3) !important;
+    border-color: #ff0000 !important;
+    color: #fff !important;
+    pointer-events: none;
+    /* Add a shake animation for wrong answers */
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+
+/* This styles the "Game Over" modal from anomaly-protocol.html */
+#anomaly-over-modal {
+    z-index: 2000;
+}
+
+#anomaly-over-modal p {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#anomaly-over-modal p strong {
+    font-size: 1.5rem;
+    color: var(--primary-glow);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ===================================================================================
+   Asteroid Field Navigator Game Styles
+   =================================================================================== */
+
+.navigator-container {
+   /* Override default padding to allow canvas to be larger */
+   padding: 1rem 2%; 
+}
+
+.navigator-header {
+    border-bottom: none; /* Remove the border from the default game header */
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.navigator-stats {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+.stat-item strong {
+    color: var(--primary-glow);
+    text-shadow: 0 0 5px var(--primary-glow);
+    min-width: 30px; /* Ensure space for numbers */
+    display: inline-block;
+    text-align: right;
+}
+
+.game-main-navigator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative; /* For the modal */
+}
+
+#navigator-canvas {
+    background-color: #000000; /* Deep space black */
+    border: 2px solid var(--primary-glow);
+    box-shadow: 0 0 20px rgba(0, 246, 255, 0.5);
+    border-radius: 0.5rem;
+    max-width: 100%; /* Make canvas responsive */
+    /* Let JS set the actual width/height based on aspect ratio */
+}
+
+
+/* This styles the "Game Over" modal from navigator.html */
+#navigator-over-modal {
+    z-index: 2000; /* Appear above canvas */
+}
+
+#navigator-over-modal p {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#navigator-over-modal p strong {
+    font-size: 1.5rem;
+    color: var(--primary-glow);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ===================================================================================
+   Modal Content Centering Fix (Navigator)
+   =================================================================================== */
+
+/* Target the specific modal content for the navigator game */
+#navigator-over-modal .modal-content {
+    text-align: center; /* This will center the button */
+}
+
+/* Optional: Add some top margin to the button for better spacing */
+#play-again-navigator-btn {
+    margin-top: 1.5rem; 
+}
+
+/* ===================================================================================
+   Quantum Entanglement Game Styles
+   =================================================================================== */
+
+.quantum-header {
+    align-items: flex-start; /* Align items top */
+}
+
+.quantum-score-display {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem 1.2rem; /* Smaller padding */
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+}
+.score-item strong {
+    font-size: 1.5rem;
+    display: inline-block;
+    min-width: 40px; /* Space for score numbers */
+    text-align: right;
+}
+.player-score strong {
+    color: var(--primary-glow);
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+.ai-score strong {
+    color: var(--secondary-glow);
+    text-shadow: 0 0 5px var(--secondary-glow);
+}
+
+
+.game-main-quantum {
+    display: flex;
+    flex-direction: column; /* Stack board and status */
+    align-items: center;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.quantum-grid {
+    display: grid;
+    /* Grid size set by JS, e.g., 6x6 */
+    /* grid-template-columns: repeat(6, 1fr); */
+    gap: 4px; /* Slightly larger gap */
+    background-color: rgba(0, 0, 0, 0.3); /* Darker grid background */
+    border: 2px solid #555; /* Less prominent border */
+    padding: 8px;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.quantum-cell {
+    width: 50px; /* Cell size */
+    height: 50px;
+    background-color: #0a0a1a; /* Very dark cell background */
+    border: 1px solid #333;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.quantum-cell:hover {
+    background-color: #1a1a2a; /* Lighter hover */
+    outline: 1px solid var(--primary-glow);
+}
+
+/* Styles for the pieces */
+.quantum-piece {
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quantum-cell.player .quantum-piece {
+    background-color: var(--primary-glow);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.quantum-cell.ai .quantum-piece {
+    background-color: var(--secondary-glow);
+    box-shadow: 0 0 10px var(--secondary-glow);
+}
+
+/* Style for empty cells that are valid moves */
+.quantum-cell.valid-move:hover::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+    background-color: rgba(0, 246, 255, 0.3); /* Faint indicator */
+}
+
+
+.quantum-status-display {
+    width: 100%;
+    max-width: 400px; /* Match grid width approx */
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Styles for the optional game over modal */
+#quantum-over-modal { z-index: 2000; }
+#quantum-over-modal p { font-size: 1.2rem; text-align: center; line-height: 1.8; }
+#quantum-over-modal p strong { font-size: 1.5rem; color: var(--primary-glow); font-family: 'Orbitron', sans-serif; }
+#winner-message { font-weight: bold; margin-top: 1rem; }
+#play-again-quantum-btn { margin-top: 1.5rem; }
+
+/* ===================================================================================
+   Leaderboard Page Styles
+   =================================================================================== */
+
+.leaderboard-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem 5%;
+    box-sizing: border-box;
+}
+
+.leaderboard-header {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(0, 246, 255, 0.2);
+    padding-bottom: 1.5rem;
+}
+
+.leaderboard-main {
+    max-width: 1000px; /* Slightly wider max width for leaderboards */
+    margin: 0 auto;
+    display: grid;
+    /* Create columns for the leaderboards */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem;
+}
+
+.leaderboard-section {
+    padding: 1.5rem; /* Slightly less padding than main panels */
+}
+
+.leaderboard-section h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.score-note {
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    text-align: center;
+    margin-top: -0.25rem;
+    margin-bottom: 1rem;
+}
+
+.leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid rgba(0, 246, 255, 0.1);
+    font-size: 1rem;
+}
+
+.leaderboard-list li:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-list .rank {
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-glow);
+    min-width: 30px; /* Space for rank number */
+}
+
+.leaderboard-list .player {
+    flex-grow: 1; /* Take up remaining space */
+    margin-left: 1rem;
+    margin-right: 1rem;
+    color: #e0e0e0;
+    overflow: hidden; /* Prevent long names overflowing */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-list .score {
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+.no-scores {
+    text-align: center;
+    color: #a0a0a0;
+    font-style: italic;
+    padding: 1rem;
+}
+
+/* Style for disabled/coming soon leaderboard sections */
+.leaderboard-section.disabled {
+    opacity: 0.6;
+}
+
+/* ===================================================================================
+   Dashboard XP Bar & Badges Styles
+   =================================================================================== */
+
+/* Update Player Hub layout in header */
+.player-hub {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* Space between elements */
+    flex-grow: 1; /* Allow hub to take available space */
+    justify-content: flex-end; /* Align items to the right */
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Align text to the right */
+    text-align: right;
+    line-height: 1.3;
+}
+
+.player-level {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* XP Bar Styles */
+.xp-bar-container {
+    width: 150px; /* Width of the XP bar */
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark background */
+    border: 1px solid var(--primary-glow);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 5px rgba(0, 246, 255, 0.3);
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-glow), var(--primary-glow)); /* Gradient fill */
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out; /* Smooth animation on level up */
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.xp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.header-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+
+/* Badges Section Styles */
+.badges-section {
+    margin-bottom: 3rem; /* Space between badges and AI mission */
+    padding: 1.5rem 2rem;
+}
+
+.badges-section h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.badges-grid {
+    display: flex;
+    flex-wrap: wrap; /* Allow badges to wrap */
+    justify-content: center; /* Center badges */
+    gap: 1.5rem; /* Space between badges */
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 120px; /* Width of each badge display */
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.badge-icon {
+    font-size: 2.5rem; /* Size of the badge emoji/icon */
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.badge-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.no-badges {
+    color: #a0a0a0;
+    font-style: italic;
+}
+
+/* ===================================================================================
+   Dashboard Daily Challenge Status Styles
+   =================================================================================== */
+
+.mission-status {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2); /* Dashed line separator */
+}
+
+.status-pending {
+    color: #f0ff00; /* Yellow */
+    text-shadow: 0 0 5px #f0ff00;
+}
+
+.status-completed {
+    color: #00ff00; /* Bright Green */
+    text-shadow: 0 0 8px #00ff00;
+}
+
+/* ===================================================================================
+   Dashboard Streak Counter Styles
+   =================================================================================== */
+
+.streak-counter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Space between icon and number */
+    background-color: rgba(0, 0, 0, 0.3); /* Slightly darker background */
+    padding: 0.4rem 0.8rem;
+    border-radius: 1rem; /* Rounded corners */
+    border: 1px solid rgba(255, 165, 0, 0.4); /* Faint orange border */
+    box-shadow: 0 0 8px rgba(255, 165, 0, 0.3); /* Orange glow */
+}
+
+.streak-icon {
+    font-size: 1.2rem;
+    line-height: 1; /* Adjust vertical alignment */
+}
+
+.streak-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    color: #ffcc80; /* Light orange color */
+    text-shadow: 0 0 5px #ffcc80;
+}
+
