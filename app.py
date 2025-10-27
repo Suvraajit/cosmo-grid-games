@@ -600,4 +600,22 @@ if __name__ == "__main__":
         except Exception as db_e: print(f"Error during initial db.create_all(): {db_e}")
     # Run in debug mode, accessible on local network
     app.run(debug=True, host='0.0.0.0', port=5000)
+# --- (Keep all your existing code above this line) ---
 
+# --- Step 6: Run the Application ---
+if __name__ == "__main__":
+    # This block now ONLY runs when you execute 'python3 app.py' locally.
+    # Gunicorn (used by Render) will NOT run this block. It imports the 'app' object directly.
+    # We keep db.create_all() here for easy local database creation.
+    with app.app_context():
+        try:
+            db.create_all()
+            print("Database tables checked/created for local run.")
+        except Exception as db_e:
+            print(f"Error during initial db.create_all(): {db_e}")
+
+    # For local development ONLY. Render will use Gunicorn.
+    # Use environment variable for port if available (like Render sets), default to 5000
+    port = int(os.environ.get("PORT", 5000))
+    # Run locally, listening on all interfaces, debug OFF for safety testing
+    app.run(debug=False, host='0.0.0.0', port=port)
